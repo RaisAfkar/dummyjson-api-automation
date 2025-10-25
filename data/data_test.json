@@ -1,0 +1,182 @@
+{
+    "search_product" : [
+        "phone",
+        "shirt",
+        "lipstick"
+    ],
+    "add_product": {
+        "title" : "Step by Step To Be Advance QA Engineer",
+        "category" : "books",
+        "price" : "1000",
+        "brand" : "QA test"
+    },
+    "sort_product": [
+        {"sortBy" : "price", "order": "asc", "expected_price" : 0.79},
+        {"sortBy" : "id", "order" : "desc", "expected_id" : 194}
+    ],
+    "update_product": {
+        "id" : 2,
+        "title" : "book",
+        "price" : 16.77,
+        "stock" : 10,
+        "expected_title" : "book",
+        "expected_price" : 16.77,
+        "expected_stock" : 10
+    },
+    "delete_product" : [
+        {"id": 1, "expected_result_delete" : true},
+        {"id": 195, "expected_message" : "Product with id '195' not found"}
+    ],
+    "invalid_user" : {
+        "username": "wronguser",
+        "password": "wrongpass",
+        "expected_message" : "invalid credentials"
+    },
+    "cart": [
+        {
+            "userId": 1,
+            "products": [
+                {"id": 144, "quantity": 1},
+                {"id": 98, "quantity": 4}
+            ],
+            "expected_id" : [144, 98],
+            "expected_title" : ["Cricket Helmet","Rolex Submariner Watch"],
+            "expected_quantity" : [1, 4]
+        },
+        {
+            "userId": 2,
+            "expected_message" : "products can not be empty"
+        },
+        {
+            "userId": 0,
+            "products": [
+                {"id": 60, "quantity": 11}
+            ],
+            "expected_message" : "User id is required"
+        }
+    ],
+    "search_user" : [
+        {
+            "id" : 200,
+            "expected_username" : "adrianf"
+        },
+        {
+            "id" : 300,
+            "expected_message" : "User with id '300' not found"
+        }
+    ],
+    "single_product" : [
+        {
+            "id" : 10,
+            "expected_title" : "Gucci Bloom Eau de"
+        },
+        {
+            "id" : 195,
+            "expected_message" : "Product with id '195' not found"
+        }
+    ],
+    "all_cart": [
+        {
+            "limit" : 50,
+            "skip" : 0,
+            "expected_limit" : 50
+        },
+        {
+            "limit" : 20,
+            "skip" : 10,
+            "expected_first_id" : 11,
+            "expected_limit" : 20,
+            "expected_skip" : 10
+        }
+    ],
+    "cart_by_user" : [
+        {
+            "userId" : 67,
+            "expected_id" : [42],
+            "expected_products_id" : [113, 64],
+            "expected_products_title" : ["Generic Motorcycle","Knife"],
+            "expected_product_price" : [3999.99, 14.99]
+        },
+        {
+            "userId" : 1,
+            "expected_message" : "Cart with userId '1' not found"
+        }
+    ],
+    "update_cart" : [
+        {
+            "cart_id" : 5,
+            "products" : [
+                {"id" : 168, "quantity" : 500},
+                {"id" : 1,"quantity" : 300},
+                {"id" : 50,"quantity" : 200},
+                {"id" : 10,"quantity" : 400}
+            ],
+            "user_id" : 134,
+            "total_product" : 4
+        },
+        {
+            "cart_id" : 50,
+            "products" : [
+                {"id" : 500,"quantity" : 400}
+            ]
+        },
+        {
+            "cart_id" : 3,
+            "products" : {
+                "id" : 33,"quantity" : 300 
+            },
+            "message" : "products must be array of objects, containing product id and quantity"
+        },
+        {
+            "cart_id" : 51,
+            "products" : [
+                {"id" : 500,"quantity" : 400}
+            ],
+            "message" : "Cart with id '51' not found"
+        }
+    ],
+    "single_cart" : [13,51],
+    "delete_cart" : [1,51],
+    "all_users" : [
+        {"limit" : 208, "skip" : 0},
+        {"limit" : 150, "skip" : 100}
+    ],
+    "add_users" : [
+        {
+            "firstName" : "Robert",
+            "lastName" : "Karl Lennin",
+            "age" : 66
+        },
+        {
+            "firstName" : "Robert",
+            "lastName" : "Karl Lennin",
+            "age" : "Thirty"
+        }
+    ],
+    "update_users": [
+        {
+            "user_id" : 208,
+            "items_update" : {
+                "firstName" : "John",
+                "lastName" : "Lennin"
+            }
+        },
+        {
+            "user_id" : 209,
+            "items_update" : {
+                "firstName" : "Chrish",
+                "lastName" : "John"
+            },
+            "expected_message" : "User with id '209' not found"
+        }
+    ],
+    "delete_user" : [
+        {
+            "user_id" : 208
+        },
+        {
+            "user_id" : 209,
+            "expected_message" : "User with id '209' not found"
+        }
+    ]
+}
